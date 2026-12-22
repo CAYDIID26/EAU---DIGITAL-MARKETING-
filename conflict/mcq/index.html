@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Under the tree quiz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#1d4e6f;--deep:#12344c;--paper:#fffdf6;--ink:#10292b;--red:#b8431f;--sun:#f6c453;--sign:"Lilita One","Arial Black",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--paper);font:600 16px/1.45 "Nunito Sans","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--sign);font-weight:400;line-height:1.05;margin:0}
+button{font:800 16px/1.2 "Nunito Sans","Segoe UI",Arial,sans-serif;min-height:44px;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;background:var(--paper);color:var(--ink)}
+button:hover{background:var(--sun)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.red{background:var(--red);color:#fff}.red:hover{background:#93340f}
+.ghost{background:var(--deep);color:var(--paper)}.ghost:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#shop{min-height:100%;display:flex;flex-direction:column}
+.awn{display:block;width:100%;height:clamp(60px,12vh,96px);flex:none}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px max(2.5vw,16px)}
+header h1{font-size:clamp(28px,3.4vw,46px)}
+header p{margin:0;flex:1 1 220px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+#board{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(90px,1fr));gap:clamp(5px,.7vw,10px);padding:4px max(2.5vw,16px) 12px}
+.cat{text-align:center;padding:4px 2px}
+.cat svg{height:clamp(34px,6.5vh,60px);width:auto;display:block;margin:0 auto 4px}
+.cat h2{font-size:clamp(14px,1.9vw,26px)}
+.cat span{font-size:clamp(13px,1.2vw,16px)}
+.tile{font:400 clamp(32px,5vw,68px)/1 var(--sign);color:var(--red);box-shadow:0 5px 0 var(--deep);padding:4px}
+.tile:hover{transform:translateY(-2px)}
+@media(max-width:700px){#board{grid-auto-flow:column;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:repeat(5,minmax(84px,auto));flex:none}.cat{align-self:center}}
+.tile.used{background:var(--deep);color:#c6dbe7;box-shadow:none;font:600 clamp(13px,1.3vw,18px)/1.2 "Nunito Sans",Arial,sans-serif;overflow-wrap:anywhere}
+</style>
+<div id="shop">
+<svg class="awn" viewBox="0 0 1200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="96" fill="#f6c453"/><circle cx="905" cy="74" r="40" fill="#fff3cf"/><path d="M0 76q200-34 420-12t420-8 360 4v40H0z" fill="#e09a45"/><g transform="translate(300 88) scale(0.82)" fill="#5a2a14"><path d="M-6 0C-4-24-6-40-26-60l6-3C-6-52-1-44 1-34 6-48 14-56 28-64l5 4C14-46 6-30 7 0z"/><path d="M-72-60c4-16 24-20 36-20 6-12 30-16 44-8 16-6 34 2 38 12 14 0 26 6 28 16-20 6-40 2-56 4-30 4-66 4-90-4z"/></g><g transform="translate(660 86) scale(0.6)" fill="#8a4a22"><path d="M-6 0C-4-24-6-40-26-60l6-3C-6-52-1-44 1-34 6-48 14-56 28-64l5 4C14-46 6-30 7 0z"/><path d="M-72-60c4-16 24-20 36-20 6-12 30-16 44-8 16-6 34 2 38 12 14 0 26 6 28 16-20 6-40 2-56 4-30 4-66 4-90-4z"/></g><g transform="translate(1050 87) scale(0.75)" fill="#5a2a14"><path d="M-6 0C-4-24-6-40-26-60l6-3C-6-52-1-44 1-34 6-48 14-56 28-64l5 4C14-46 6-30 7 0z"/><path d="M-72-60c4-16 24-20 36-20 6-12 30-16 44-8 16-6 34 2 38 12 14 0 26 6 28 16-20 6-40 2-56 4-30 4-66 4-90-4z"/></g><path d="M0 86q300-14 600 0t600 0v12H0z" fill="#12344c"/></svg>
+<header><h1>Under the tree quiz</h1><p>Conflict Analysis and Resolution<br>Public Administration, Semester VII. Lecturer: Mohamed Jama Caydiid</p>
+<div class="acts"><button id="bRules">How to play</button><button id="bUndo" class="ghost">Undo</button><button id="bFull" class="ghost">Full screen</button><button id="bNew" class="ghost">New game</button></div></header>
+<main id="board"></main>
+<style>
+#teams{background:var(--deep);padding:10px max(2.5vw,16px) 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;position:sticky;bottom:0}
+.tm{background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 8px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;border:4px solid transparent}
+.tm.turn{border-color:var(--sun);background:#fff3c9}
+.tm input{grid-column:1/-1;width:100%;border:0;background:none;color:inherit;font:800 16px "Nunito Sans",Arial,sans-serif;text-align:center;height:30px;padding:0}
+.tm b{font:400 clamp(24px,2.6vw,36px)/1 var(--sign)}
+.tm button{padding:0;font-size:22px;background:#d8e5ec}
+.tm small{grid-column:1/-1;font-size:13px;min-height:19px}
+@media(max-width:700px){#teams{position:static;grid-template-columns:1fr 1fr}}
+@media(max-height:640px){#teams{position:static}}
+</style>
+<section id="teams" aria-label="Team scores"></section>
+</div>
+<style>
+dialog{width:min(1180px,96vw);max-width:none;max-height:96vh;border:0;border-radius:14px;padding:0;background:var(--paper);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#081d2cdd}
+.top{background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;padding:10px clamp(16px,3vw,36px);flex-wrap:wrap}
+.top h2{flex:1 1 200px;font-size:clamp(20px,2.4vw,32px)}
+.clock{font:400 clamp(30px,4vw,50px)/1 var(--sign);min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
+.clock.out{color:var(--sun)}
+.in{padding:clamp(16px,2.4vw,32px) clamp(16px,3vw,36px)}
+.q{font-size:clamp(20px,2.5vw,33px);line-height:1.3;margin:0 0 14px;font-weight:600;max-width:62ch}
+.opts,.pts{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:clamp(18px,2vw,27px);line-height:1.3}
+.opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.opts li{background:#e3edf2;border-radius:8px;padding:10px 14px}
+.opts li.ok{background:var(--wall);color:#fff}
+.pts li{padding-left:1.1em;text-indent:-1.1em}.pts li::before{content:"• "}
+.ans{background:#fff0bd;border-radius:10px;padding:14px 20px;margin:16px 0 0;font-size:clamp(18px,2vw,26px);line-height:1.35}
+.ans h3{font-size:1.15em;margin-bottom:6px}.ans p{margin:0 0 6px;white-space:pre-line}
+.ans small{font-size:16px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.foot button:not(.red):not(.ghost){background:#cfe0ea}.foot button:not(.red):not(.ghost):hover{background:var(--sun)}
+.foot span{flex:0 0 auto}
+.rules{font-size:clamp(17px,1.7vw,21px);max-width:62ch;padding-left:1.3em;margin:0}.rules li{margin-bottom:8px}
+[hidden]{display:none!important}
+</style>
+<dialog id="dq" aria-labelledby="dqT"><div class="top"><h2 id="dqT"></h2><div class="clock" id="clk" role="timer"></div><button id="bTime">Start timer</button><button id="bClose">Back to board</button></div><div class="in" id="dqB"></div></dialog>
+<dialog id="dr" aria-labelledby="drT"><div class="top"><h2 id="drT">How to play</h2><button data-x>Close</button></div><div class="in"><ol class="rules">
+<li>Make mixed teams of 4 to 6 students. Tap a team name to change it.</li>
+<li>The team marked “Your turn” picks a chapter and a number. The 2-point questions are harder.</li>
+<li>Read the question and the four choices, then start the timer: 30 seconds. Every team writes one letter on paper: A, B, C or D.</li>
+<li>When time ends, all teams show their letter. The team whose turn it is gets the points if it is right. If not, the next team with the right letter gets them.</li>
+<li>Show the answer, then tap the winning team. No points are lost for a wrong answer.</li>
+<li>If no team is right, tap “No team”. To fix a score, use + and − or Undo.</li>
+</ol>
+<p>10 questions, 30 seconds each. The game takes about 15 to 20 minutes.</p>
+<div class="foot"><span>Number of teams</span><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button></div></div></dialog>
+<dialog id="dn" aria-labelledby="dnT"><div class="top"><h2 id="dnT">Start a new game?</h2></div><div class="in"><p class="q">All tiles open again and scores go back to 0. Team names stay.</p><div class="foot"><button class="red" id="bYes">Start new game</button><button data-x>Keep playing</button></div></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=[
+'<path d="M6 8h42a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26L14 52V40H6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fffdf6"/><path d="M36 26h36a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-6v10L54 56H36a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="#f6c453"/><path d="M40 38h28M40 46h18" stroke="#12344c" stroke-width="4"/>',
+'<path d="M40 4l38 60H2z" fill="#f6c453"/><path d="M36 24h8l-2 22h-4z" fill="#12344c"/><circle cx="40" cy="54" r="4" fill="#12344c"/>',
+'<circle cx="16" cy="18" r="10" fill="#fffdf6"/><path d="M0 58V46a16 16 0 0 1 32 0v12z" fill="#fffdf6"/><circle cx="64" cy="18" r="10" fill="#e8703f"/><path d="M48 58V46a16 16 0 0 1 32 0v12z" fill="#e8703f"/><path d="M4 58h72v7H4z" fill="#f6c453"/>',
+'<path d="M38 8h4v50h-4z" fill="#fffdf6"/><path d="M8 16h64v4H8z" fill="#fffdf6"/><path d="M0 40h28a14 12 0 0 1-28 0zM52 40h28a14 12 0 0 1-28 0z" fill="#f6c453"/><path d="M14 18L2 40M14 18l12 22M66 18L54 40M66 18l12 22" stroke="#fffdf6" stroke-width="2"/><path d="M22 58h36v7H22z" fill="#e8703f"/>',
+'<path d="M10 44c12 2 18-4 22-12-4-12 2-22 12-28-1 10 4 17 11 22 4-5 13-7 18-1l7 3-8 4c-2 19-16 28-33 26-13 0-23-5-29-14z" fill="#fffdf6"/><circle cx="67" cy="26" r="2" fill="#12344c"/><path d="M4 64h70" stroke="#f6c453" stroke-width="4"/>'];
+// Each question: q text, o four options, k = correct index, a reason, s where to find it
+const T=30; // seconds for every question
+const C=[
+{n:'Language',ch:'Language barriers',Q:[
+{q:'A lawyer reads an agreement with hard legal words. The farmers do not understand, and they feel cheated. Which barrier is this?',o:['Accent','Technical and legal jargon','Body language','Different dialects'],k:1,a:'Jargon: special words that only experts understand. Use simple language instead.',s:'Language Barriers, 1.3.1'},
+{q:'In peace talks, the interpreter leaves out one side’s angry words, because he wants to help. What is wrong?',o:['Nothing. Interpreters should make people calm','He should speak louder and faster','He changed the message, so it is not accurate','He should give his own opinion first'],k:2,a:'An interpreter gives the full message, without bias, and keeps the tone and the feeling.',s:'Language Barriers, 1.7'}]},
+{n:'Escalation',ch:'Chapter 6',Q:[
+{q:'Which one is a trigger, the spark that starts violence?',o:['Many years of poverty','An unfair land law','Months of hate speech','The sudden killing of a leader'],k:3,a:'A trigger is a sudden event.\nPoverty and unfair law are root causes. Hate speech is an accelerator.',s:'Chapter 6, Lesson 2, section 5'},
+{q:'Monitors report rumours, high prices and young men buying weapons. The office reads the report and does nothing for 3 weeks. What is this?',o:['The warning–response gap','A hurting stalemate','A good early response','A confidence-building step'],k:0,a:'The warning came, but nobody acted. Early warning is useless without early response.',s:'Chapter 6, Lesson 2, section 8'}]},
+{n:'Negotiation',ch:'Chapter 7',Q:[
+{q:'A community shouts: “The borehole is ours!” Really, they want enough water for their animals. What is the sentence “The borehole is ours!”?',o:['Their interest','Their need','Their position','Their BATNA'],k:2,a:'A position is what they say they want. The interest is the reason: enough water.',s:'Chapter 7, 7.4'},
+{q:'A seller will not take less than $400. A buyer cannot pay more than $450. Where can they agree (ZOPA)?',o:['Below $400','Between $400 and $450','Above $450','They can never agree'],k:1,a:'The ZOPA is where both limits overlap: $400 to $450.',s:'Chapter 7, 7.5'}]},
+{n:'Resolution',ch:'Chapter 8',Q:[
+{q:'Police stop two groups from fighting. It is calm now, but the land problem is still there. What is this?',o:['Conflict management','Conflict resolution','Conflict transformation','Reconciliation'],k:0,a:'Management controls the conflict, but the causes remain.\nResolution would solve the land problem.',s:'Chapter 8, 8.2 and 8.5'},
+{q:'Which question comes from restorative justice?',o:['Which law was broken?','What punishment is deserved?','Who did it?','Who was harmed?'],k:3,a:'Restorative justice repairs the harm, and the victim is at the centre.\nThe other three questions are about punishment.',s:'Chapter 8, 8.9'}]},
+{n:'Peace',ch:'Chapter 9',Q:[
+{q:'Two sides stopped fighting. African Union forces now protect the calm. What is this called?',o:['Peacemaking','Peacebuilding','Peacekeeping','Power-sharing'],k:2,a:'Peacekeeping protects the calm. Peacemaking gets the agreement. Peacebuilding removes the causes.',s:'Chapter 9, 9.1'},
+{q:'Fighters gave up their guns and left their groups. But they found no job and no support, so they went back. Which step of DDR failed?',o:['Disarmament','Reintegration','Demobilization','All three steps'],k:1,a:'Reintegration: training, jobs, counselling and acceptance at home. It is the longest and hardest step.',s:'Chapter 9, 9.8'}]}];
+const KEY='tree-quiz-1';let S={v:2,names:['Team 1','Team 2','Team 3','Team 4','Team 5'],score:[0,0,0,0,0],done:{},turn:0,log:[]},cur=null,left=0,iv=0,shown=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mark=()=>{S.log.push(JSON.stringify([S.score,S.done,S.turn]));if(S.log.length>40)S.log.shift()};
+function draw(){
+ $('board').innerHTML=C.map((c,i)=>`<div class="cat"><svg viewBox="0 0 80 68" aria-hidden="true">${ic[i]}</svg><h2>${esc(c.n)}</h2><span>${esc(c.ch)}</span></div>`).join('')+
+ [0,1].map(r=>C.map((c,i)=>{const d=S.done[i+'-'+r],v=r+1;return `<button class="tile${d===undefined?'':' used'}" data-t="${i}-${r}" aria-label="${esc(c.n)}, ${v} ${v>1?"points":"point"}">${d===undefined?v:d<0?'Played':esc(S.names[d]??'Played')}</button>`}).join('')).join('');
+ $('teams').innerHTML=S.names.map((n,i)=>`<div class="tm${i===S.turn?' turn':''}"><input id="nm${i}" data-nm="${i}" value="${esc(n)}" maxlength="18" aria-label="Name of team ${i+1}"><button data-p="${i}" data-d="-1" aria-label="Take 1 point">−</button><b>${S.score[i]}</b><button data-p="${i}" data-d="1" aria-label="Add 1 point">+</button><small>${i===S.turn?'Your turn':''}</small></div>`).join('');
+ $('bUndo').disabled=!S.log.length;$('bUndo').style.opacity=S.log.length?1:.5;save();
+}
+const fmt=()=>Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+function tick(){$('clk').textContent=left?fmt():'Time!';$('clk').classList.toggle('out',!left);$('bTime').textContent=iv?'Pause':left?'Start timer':'Restart timer'}
+function stop(){clearInterval(iv);iv=0;tick()}
+function item(){return C[+cur[0]].Q[+cur[2]]}
+function show(id){cur=id;shown=false;left=item().t||T;stop();$('dqT').textContent=`${C[+id[0]].ch}: ${+id[2]+1} ${id[2]==="0"?"point":"points"}`;body();if(!$('dq').open)$('dq').showModal();$('dq').scrollTop=0;$('bTime').focus()}
+function body(){const x=item();
+ $('dqB').innerHTML=`<p class="q">${esc(x.q)}</p>`+(x.o?`<ul class="opts">${x.o.map((o,i)=>`<li class="${shown&&i===x.k?'ok':''}">${'ABCD'[i]}. ${esc(o)}</li>`).join('')}</ul>`:'')+(x.l?`<ul class="pts">${x.l.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:'')+
+ (shown?`<div class="ans"><h3>Answer: ${'ABCD'[x.k]}</h3><p>${esc(x.a)}</p><small>See ${esc(x.s)}</small></div>`:'')+
+ `<div class="foot">${!shown?`<button class="red" id="bShow">Show answer</button>`:`<span>Points go to</span>`+S.names.map((n,i)=>`<button data-w="${i}">${esc(n)}</button>`).join('')+`<button class="ghost" data-w="-1">No team</button>`}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t)show(d.t);
+ else if(d.p){mark();S.score[d.p]+=+d.d;draw()}
+ else if(d.w){const w=+d.w;mark();if(S.done[cur]===undefined)S.turn=(S.turn+1)%S.names.length;else if(S.done[cur]>=0&&S.done[cur]<S.names.length)S.score[S.done[cur]]-=(+cur[2]+1);if(w>=0)S.score[w]+=(+cur[2]+1);S.done[cur]=w;$('dq').close();draw()}
+ else if(d.n){const n=+d.n;S.log=[];while(S.names.length<n){S.names.push('Team '+(S.names.length+1));S.score.push(0)}S.names.length=S.score.length=n;S.turn%=n;draw()}
+ else if('x' in d)b.closest('dialog').close();
+ else if(b.id==='bShow'){shown=true;stop();body()}
+ else if(b.id==='bTime'){if(iv)stop();else{if(!left)left=item().t||T;iv=setInterval(()=>{left--;if(left<=0){left=0;stop()}else tick()},1000);tick()}}
+ else if(b.id==='bClose')$('dq').close();
+ else if(b.id==='bRules')$('dr').showModal();
+ else if(b.id==='bNew')$('dn').showModal();
+ else if(b.id==='bYes'){mark();S.score=S.names.map(()=>0);S.done={};S.turn=0;$('dn').close();draw()}
+ else if(b.id==='bUndo'){const p=S.log.pop();if(p){[S.score,S.done,S.turn]=JSON.parse(p);draw()}}
+ else if(b.id==='bFull'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{})}catch(e){}}
+});
+$('dq').addEventListener('close',stop);
+document.addEventListener('change',e=>{const i=e.target.dataset?.nm;if(i!==undefined){S.names[i]=e.target.value.trim()||'Team '+(+i+1);e.target.value=S.names[i];document.querySelectorAll('.tile.used').forEach(t=>{const d=S.done[t.dataset.t];t.textContent=d<0?'Played':S.names[d]??'Played'});save()}});
+const ok=s=>s&&Array.isArray(s.names)&&Array.isArray(s.score)&&s.done&&Array.isArray(s.log);
+function start(d){let s=d&&d.S;if(!ok(s))try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(ok(s)){if(s.v!==2){s.score=s.score.map(n=>Math.round(n/100));s.log=[];s.v=2}S=s}draw()}
+const h=window.claude?.hot;h?.snapshot?.(()=>({S}));h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
