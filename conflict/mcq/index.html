@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Under the tree quiz</title>
+<title>Conflict resolution quiz</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ header p{margin:0;flex:1 1 220px}
 </style>
 <div id="shop">
 <svg class="awn" viewBox="0 0 1200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="96" fill="#f6c453"/><circle cx="905" cy="74" r="40" fill="#fff3cf"/><path d="M0 76q200-34 420-12t420-8 360 4v40H0z" fill="#e09a45"/><g transform="translate(300 88) scale(0.82)" fill="#5a2a14"><path d="M-6 0C-4-24-6-40-26-60l6-3C-6-52-1-44 1-34 6-48 14-56 28-64l5 4C14-46 6-30 7 0z"/><path d="M-72-60c4-16 24-20 36-20 6-12 30-16 44-8 16-6 34 2 38 12 14 0 26 6 28 16-20 6-40 2-56 4-30 4-66 4-90-4z"/></g><g transform="translate(660 86) scale(0.6)" fill="#8a4a22"><path d="M-6 0C-4-24-6-40-26-60l6-3C-6-52-1-44 1-34 6-48 14-56 28-64l5 4C14-46 6-30 7 0z"/><path d="M-72-60c4-16 24-20 36-20 6-12 30-16 44-8 16-6 34 2 38 12 14 0 26 6 28 16-20 6-40 2-56 4-30 4-66 4-90-4z"/></g><g transform="translate(1050 87) scale(0.75)" fill="#5a2a14"><path d="M-6 0C-4-24-6-40-26-60l6-3C-6-52-1-44 1-34 6-48 14-56 28-64l5 4C14-46 6-30 7 0z"/><path d="M-72-60c4-16 24-20 36-20 6-12 30-16 44-8 16-6 34 2 38 12 14 0 26 6 28 16-20 6-40 2-56 4-30 4-66 4-90-4z"/></g><path d="M0 86q300-14 600 0t600 0v12H0z" fill="#12344c"/></svg>
-<header><h1>Under the tree quiz</h1><p>Conflict Analysis and Resolution<br>Public Administration, Semester VII. Lecturer: Mohamed Jama Caydiid</p>
+<header><h1>Conflict Resolution Quiz</h1><p>Conflict Analysis and Resolution<br>Public Administration, Semester VII. Lecturer: Mohamed Jama Caydiid</p>
 <div class="acts"><button id="bRules">How to play</button><button id="bUndo" class="ghost">Undo</button><button id="bFull" class="ghost">Full screen</button><button id="bNew" class="ghost">New game</button></div></header>
 <main id="board"></main>
 <style>
@@ -99,21 +99,21 @@ const ic=[
 const T=30; // seconds for every question
 const C=[
 {n:'Language',ch:'Language barriers',Q:[
-{q:'A lawyer reads an agreement with hard legal words. The farmers do not understand, and they feel cheated. Which barrier is this?',o:['Accent','Technical and legal jargon','Body language','Different dialects'],k:1,a:'Jargon: special words that only experts understand. Use simple language instead.',s:'Language Barriers, 1.3.1'},
-{q:'In peace talks, the interpreter leaves out one side’s angry words, because he wants to help. What is wrong?',o:['Nothing. Interpreters should make people calm','He should speak louder and faster','He changed the message, so it is not accurate','He should give his own opinion first'],k:2,a:'An interpreter gives the full message, without bias, and keeps the tone and the feeling.',s:'Language Barriers, 1.7'}]},
+{q:'How does a language barrier make a conflict worse?',o:['It gives both sides more time to think','People misunderstand each other, and rumours spread','It helps the mediator to stay neutral','It removes the root cause of the conflict'],k:1,a:'When people do not understand each other, they use assumptions and emotions, not facts.',s:'Language Barriers, 1.4 and 1.5'},
+{q:'In a peace mediation, the interpreter changes the words of one party. What is the biggest danger?',o:['The meeting will take a longer time','The written agreement will be too short','That party stops trusting the mediation','The mediator must learn a new language'],k:2,a:'The party feels misrepresented, neutrality is questioned, and the result loses legitimacy.',s:'Language Barriers, 1.6.2 and 1.7'}]},
 {n:'Escalation',ch:'Chapter 6',Q:[
-{q:'Which one is a trigger, the spark that starts violence?',o:['Many years of poverty','An unfair land law','Months of hate speech','The sudden killing of a leader'],k:3,a:'A trigger is a sudden event.\nPoverty and unfair law are root causes. Hate speech is an accelerator.',s:'Chapter 6, Lesson 2, section 5'},
-{q:'Monitors report rumours, high prices and young men buying weapons. The office reads the report and does nothing for 3 weeks. What is this?',o:['The warning–response gap','A hurting stalemate','A good early response','A confidence-building step'],k:0,a:'The warning came, but nobody acted. Early warning is useless without early response.',s:'Chapter 6, Lesson 2, section 8'}]},
+{q:'You analyse a conflict between two communities. Which one is a root cause?',o:['A leader was killed yesterday','Hate speech started this week','Young men are buying weapons','Land has been shared unfairly for years'],k:3,a:'Root causes are slow and deep. Hate speech and weapons are accelerators. A killing is a trigger.',s:'Chapter 6, Lesson 2, section 5'},
+{q:'Group A attacks. Group B takes revenge. Group A attacks again, but harder. What is this called?',o:['A conflict spiral','Polarization','A hurting stalemate','De-escalation'],k:0,a:'In a spiral, each reaction becomes the next cause, so the conflict grows by itself.',s:'Chapter 6, slide 9'}]},
 {n:'Negotiation',ch:'Chapter 7',Q:[
-{q:'A community shouts: “The borehole is ours!” Really, they want enough water for their animals. What is the sentence “The borehole is ours!”?',o:['Their interest','Their need','Their position','Their BATNA'],k:2,a:'A position is what they say they want. The interest is the reason: enough water.',s:'Chapter 7, 7.4'},
-{q:'A seller will not take less than $400. A buyer cannot pay more than $450. Where can they agree (ZOPA)?',o:['Below $400','Between $400 and $450','Above $450','They can never agree'],k:1,a:'The ZOPA is where both limits overlap: $400 to $450.',s:'Chapter 7, 7.5'}]},
+{q:'Two communities fight over grazing land. Which sentence shows an interest, not a position?',o:['“This land belongs only to our community!”','“They must leave this land before Friday!”','“Our animals need grass in the dry season.”','“We will never share this land with them!”'],k:2,a:'A position is what they say they want. An interest is the reason behind it. Interests make agreement possible.',s:'Chapter 7, 7.4'},
+{q:'What does a mediator do in a conflict?',o:['Decides which side is right','Helps the parties find their own solution','Punishes the side that started it','Speaks for the weaker side'],k:1,a:'The parties own the decision. If a third person decides for them, it is arbitration or a court.',s:'Chapter 7, 7.8'}]},
 {n:'Resolution',ch:'Chapter 8',Q:[
-{q:'Police stop two groups from fighting. It is calm now, but the land problem is still there. What is this?',o:['Conflict management','Conflict resolution','Conflict transformation','Reconciliation'],k:0,a:'Management controls the conflict, but the causes remain.\nResolution would solve the land problem.',s:'Chapter 8, 8.2 and 8.5'},
-{q:'Which question comes from restorative justice?',o:['Which law was broken?','What punishment is deserved?','Who did it?','Who was harmed?'],k:3,a:'Restorative justice repairs the harm, and the victim is at the centre.\nThe other three questions are about punishment.',s:'Chapter 8, 8.9'}]},
-{n:'Peace',ch:'Chapter 9',Q:[
-{q:'Two sides stopped fighting. African Union forces now protect the calm. What is this called?',o:['Peacemaking','Peacebuilding','Peacekeeping','Power-sharing'],k:2,a:'Peacekeeping protects the calm. Peacemaking gets the agreement. Peacebuilding removes the causes.',s:'Chapter 9, 9.1'},
-{q:'Fighters gave up their guns and left their groups. But they found no job and no support, so they went back. Which step of DDR failed?',o:['Disarmament','Reintegration','Demobilization','All three steps'],k:1,a:'Reintegration: training, jobs, counselling and acceptance at home. It is the longest and hardest step.',s:'Chapter 9, 9.8'}]}];
-const KEY='tree-quiz-1';let S={v:2,names:['Team 1','Team 2','Team 3','Team 4','Team 5'],score:[0,0,0,0,0],done:{},turn:0,log:[]},cur=null,left=0,iv=0,shown=false;
+{q:'Police stop the fighting between two communities, but the land dispute is still there. What is this?',o:['Conflict management','Conflict resolution','Conflict transformation','Reconciliation'],k:0,a:'Management controls the conflict, but the causes remain. Resolution would solve the land dispute.',s:'Chapter 8, 8.2 and 8.5'},
+{q:'Which action is conflict transformation?',o:['Police stand between the two sides for a month','Both sides sign a ceasefire for one week','Elders settle one dispute about one farm','Fair land laws and a joint council change old relations'],k:3,a:'Transformation is long term. It changes relationships, structures and stories, not only one dispute.',s:'Chapter 8, 8.4 and 8.10'}]},
+{n:'Peacebuilding',ch:'Chapter 9',Q:[
+{q:'Which one is peacebuilding?',o:['Soldiers protect the ceasefire line','Diplomats bring the leaders to talks','Courts, schools and jobs remove the causes of war','Fighting stops for one day so that food can pass'],k:2,a:'Peacemaking gets the agreement. Peacekeeping protects the calm. Peacebuilding removes the causes.',s:'Chapter 9, 9.1'},
+{q:'After a peace agreement, a trader who earns money from the war pays men to attack. What is he called?',o:['A mediator','A spoiler','A monitor','A facilitator'],k:1,a:'A spoiler tries to break the peace. Cut his illegal income, and offer lawful choices.',s:'Chapter 9, key words and 9.11'}]}];
+const KEY='conflict-quiz-2';let S={v:2,names:['Team 1','Team 2','Team 3','Team 4','Team 5'],score:[0,0,0,0,0],done:{},turn:0,log:[]},cur=null,left=0,iv=0,shown=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mark=()=>{S.log.push(JSON.stringify([S.score,S.done,S.turn]));if(S.log.length>40)S.log.shift()};
 function draw(){
